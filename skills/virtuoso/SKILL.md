@@ -82,7 +82,7 @@ If not healthy: `virtuoso-bridge restart`. If it says to load `virtuoso_setup.il
 
 ## ADE control
 
-Load `ade_bridge.il` to control ADE Explorer from Python:
+Load `ade_bridge.il` to control ADE Explorer / Assembler from Python:
 
 ```python
 client.load_il("examples/01_virtuoso/assets/ade_bridge.il")
@@ -92,14 +92,21 @@ client.execute_skill('adeBridgeListVars()')
 client.execute_skill('adeBridgeGetVar("VDD")')
 client.execute_skill('adeBridgeSetVar("VDD" "0.85")')
 
-# Trigger simulation (requires ADE Explorer window open)
-client.execute_skill('adeBridgeRunSim()')
+# Set parametric sweep
+client.execute_skill('adeBridgeSetVar("VDD" "0.81:0.09:0.99")')
 
-# Get results directory
-client.execute_skill('adeBridgeGetResultsDir()')
+# Trigger simulation
+client.execute_skill('maeRunSimulation()')   # ADE Assembler (Maestro)
+client.execute_skill('adeBridgeRunSim()')    # ADE Explorer
+
+# Read results via OCEAN (built into CIW, no extra loading)
+client.execute_skill('openResults("...")')
+client.execute_skill('selectResults("pss_td")')
+client.execute_skill('ocnPrint(v("/LP") ?output "/tmp/lp.txt")')
+client.download_file('/tmp/lp.txt', local_path)
 ```
 
-Note: uses `sevRun(sevSession(window))` internally. `asiRunSimulation` is not available on IC251.
+Note: `sevRun` only works for ADE Explorer. For ADE Assembler use `maeRunSimulation()`.
 
 ## References
 
@@ -107,3 +114,4 @@ Load only when needed:
 
 - `references/layout.md` — layout API details and SKILL examples
 - `references/schematic.md` — schematic API details and examples
+- `references/ade.md` — ADE control, simulation triggering, OCEAN result reading
