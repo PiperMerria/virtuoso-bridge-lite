@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the currently open maestro window. Does not open or close anything.
+"""Read config from the currently open maestro window. Does not open or close anything.
 
 Usage:
     1. Open a maestro view in Virtuoso GUI
@@ -12,15 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / "src"))
 
 from virtuoso_bridge import VirtuosoClient
-from virtuoso_bridge.virtuoso.maestro import (
-    find_open_session, read_config, read_env, read_results,
-)
-
-
-def _print(data: dict) -> None:
-    for key, (skill_expr, raw) in data.items():
-        print(f"[{key}] {skill_expr}")
-        print(raw)
+from virtuoso_bridge.virtuoso.maestro import find_open_session, read_config
 
 
 def main() -> int:
@@ -31,19 +23,9 @@ def main() -> int:
         print("No active maestro session found.")
         return 1
 
-    print("=== Config ===")
-    _print(read_config(client, ses))
-
-    print("\n=== Environment ===")
-    _print(read_env(client, ses))
-
-    print("\n=== Results ===")
-    results = read_results(client, ses)
-    if results:
-        _print(results)
-    else:
-        print("(no simulation results)")
-
+    for key, (skill_expr, raw) in read_config(client, ses).items():
+        print(f"[{key}] {skill_expr}")
+        print(raw)
     return 0
 
 
