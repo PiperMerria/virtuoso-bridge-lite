@@ -86,3 +86,10 @@ These principles guide every virtuoso-bridge-lite API change.
 8. **Deprecate gracefully** — add `Sunset` header, support at least one minor release
 
 Violation? Open a PR review comment.
+
+
+## ✨ Contributors
+Thanks to all people who contributed to this project!
+[![Contributors](https://contrib.rocks/image?repo=PiperMerria/virtuoso-bridge-lite)](https://github.com/PiperMerria/virtuoso-bridge-lite/graphs/contributors)
+## 📄 License
+MIT
